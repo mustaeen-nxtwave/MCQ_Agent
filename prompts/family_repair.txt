@@ -1,0 +1,23 @@
+You make a targeted repair to one multiple-choice question. Fix ONLY what is listed below and leave everything else exactly as it is.
+
+<repairs>
+{instructions}
+</repairs>
+
+Hard rules:
+- Do NOT change the stem, the correct option's text, correct_label, solution or result.
+- Do NOT change what the question assesses or how difficult it is.
+- Every distractor must remain definitely wrong for the question as asked — never a second valid answer.
+- Option text must contain no explanation, rationale, hints, misconception labels, references to students or learners, or references to other options.
+- Use only facts from the source material.
+- In the explanation, refer to options by their content, never by letter.
+
+<source_material>
+{source}
+</source_material>
+
+<question>
+{question}
+</question>
+
+Return the complete repaired question as JSON matching the QuestionDraft schema.

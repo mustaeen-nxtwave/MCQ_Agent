@@ -1,0 +1,45 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.Python
+build/
+dist/
+*.egg
+
+# Virtual envs
+venv/
+.venv/
+env/
+mcq_env/
+
+# Logs and generated output
+logs/*.db
+output/*.json
+output/*.csv
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Pytest
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Generated data files in project root
+benchmarks/
+output/
+MCQ_Agent_Executive_Snapshot.*
+MCQ_Agent_Executive_Snapshot_v2.*
+questions.json
+
+# Claude Code local configuration
+.claude/

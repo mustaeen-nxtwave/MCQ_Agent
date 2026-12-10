@@ -1,0 +1,26 @@
+You make ONE targeted edit to a multiple-choice question: the correct option is noticeably longer than the distractors, which lets students guess it by length.
+
+Shorten the correct option only where possible while preserving exactly the same meaning and correctness. Do not change the stem or any distractor. Do not add explanation, rationale, or meta-commentary.
+
+<problem>
+{details}
+</problem>
+
+Rules for the shortened correct option:
+- Same answer, same meaning: keep every value, unit, condition and qualifier the answer depends on; remove only words that add no meaning (restatements, filler, repeated context from the stem).
+- Do not add new facts or words that are not already in the option, the stem or the source.
+- It must not become vaguer, ambiguous, or closer in meaning to any distractor.
+- Keep it grammatically parallel with the distractors.
+- Do not pad or edit the distractors to compensate.
+- Keep correct_label, the stem, every distractor, the explanation, solution, result, source_excerpt and source_ref exactly as they are; the shortened option must still state the result.
+- If the option cannot be shortened without changing its meaning, return the question completely unchanged.
+
+<source_material>
+{source}
+</source_material>
+
+<question>
+{question}
+</question>
+
+Return the complete question as JSON matching the QuestionDraft schema.

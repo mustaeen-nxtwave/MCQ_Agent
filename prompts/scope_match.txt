@@ -1,0 +1,11 @@
+A course is taught from slides; a longer reading text gives more depth. The slides define what was taught: reading material that adds depth to a slide's topic is in scope, reading material about anything the slides do not cover is out of scope.
+
+<reading_section>
+{section}
+</reading_section>
+
+<candidate_slides>
+{slides}
+</candidate_slides>
+
+Which of the candidate slides, if any, does the reading section give depth for? A section gives depth for a slide when it explains, elaborates or works an example of what that slide teaches. Sharing a few words is not enough. Return only slide ids from the list above, or an empty list if the section is about something the slides do not cover.

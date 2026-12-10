@@ -1,0 +1,231 @@
+# =============================================================================
+#  Assessment spec — Applied IoT  (first concrete configuration)
+#
+#  Everything subject- or course-specific lives here; the engine reads it
+#  generically (mcq_agent/spec.py). Validate and preview the plan with:
+#      mcq-agent plan --spec specs/applied_iot.yaml
+#
+#  Items marked ASSUMPTION are not defined by the manual workflow — confirm them.
+# =============================================================================
+
+spec_version: 1
+subject: Applied_IoT
+module: Applied_IoT
+
+# ASSUMPTION: one unit, matching the two Reading Materials supplied so far
+# (examples/IoT_Foundations_RMA.md + RMB.md). Add U2, U3, … as material arrives.
+units:
+  - id: U1
+    title: IoT Foundations
+    headings: []              # single configured unit: all in-scope content is U1
+    segments:                 # Classroom A / B teaching segments
+      - id: S1                # ASSUMPTION: no heading lists yet. List the headings
+      - id: S2                # of each segment here; until then segment_fallback applies.
+
+# ASSUMPTION: used only while the segments above list no headings.
+segment_fallback: split_even
+
+# Reading Material is required and is the default source of scope and depth.
+# A PPT is optional: when supplied it bounds scope and the Reading Material
+# adds depth only for concepts the PPT covers.
+sources:
+  reading_material: {required: true, formats: [docx, md], role: scope_and_depth}
+  ppt: {required: false, formats: [pptx], role: scope}
+  include_speaker_notes: false
+  hide_out_of_scope_reading_material: true
+  excluded_heading_patterns:
+    - "(?i)^references?$"
+    - "(?i)^bibliography$"
+    - "(?i)^learning outcomes$"
+    - "(?i)^what comes next$"
+  ppt_match_threshold: 0.5
+  ppt_reject_threshold: 0.2
+  llm_for_ambiguous_matches: true
+
+difficulty_levels:
+  - id: easy
+    description: >-
+      Recall, recognition, basic understanding and direct interpretation of what
+      the source states.
+    bloom_levels: [remember, understand]
+  - id: medium
+    description: >-
+      Application, prediction, simple code interpretation and familiar practical
+      situations.
+    bloom_levels: [understand, apply]
+  - id: hard
+    description: >-
+      Multi-step reasoning, debugging, unfamiliar-but-taught scenarios and
+      combining taught concepts. Never obscure, tricky or outside the source.
+    bloom_levels: [apply, analyze, evaluate]
+
+# The tags every question carries. Excel columns are generated from this list,
+# in this order. Add a field here to add a tag — no code change.
+metadata_fields:
+  subject:    {source: spec, value: Applied_IoT, export_column: SUB TOPIC}
+  pool:       {source: pool, export_column: POOL}
+  unit:       {source: blueprint, export_column: UNIT}
+  topic:      {source: analysis, export_column: TOPIC}
+  family:     {source: blueprint, id_template: "{pool_code}_{unit}_F{n:03}", export_column: FAMILY}
+  version:    {source: blueprint, labels: [primary, v2, v3], export_column: VERSION}
+  difficulty: {source: blueprint, export_column: DIFFICULTY}
+  bloom:      {source: generation, optional: true, export_column: BLOOM}
+
+# Reviewed corrections of analysed objectives. Applied by the planner (never by
+# editing analysis artifacts); each application, mismatch or ambiguity is listed in
+# the blueprint's issues and Blueprint.overrides. A source_section override follows
+# the source, so it survives re-analysis (objective ids are regenerated each time);
+# section_heading_contains guards against a renumbered document, and the override is
+# applied only when exactly one objective cites the section.
+objective_overrides:
+  - source_section: rm:section-34
+    section_heading_contains: Open Circuits and Short Circuits
+    allowed_difficulty: [easy, medium]
+    reason: >-
+      Source rm:section-34 (IoT_Foundations_RMB.md, "Open Circuits and Short Circuits")
+      gives two definitions with their causes and consequences but no interacting
+      conditions to combine, so a fair question can only map symptoms to a definition
+      (apply level at most). Hard is not supported by the source.
+    provenance: >-
+      Phase 5.4 defect review (2026-10-13): the Critic rejected 12 of 12 Hard attempts
+      across four benchmark runs as direct definition mapping, with correct, supported
+      keys. Approved by the course owner in Phase 5.5; made section-based (durable
+      across re-analysis) in Phase 5.6 after the Phase 5.5 re-analysis renumbered the
+      objective (OBJ-U1-024 → OBJ-U1-022).
+
+question_pools:
+  - tag: classroom_a
+    code: CA
+    questions: 5
+    scope: {per: segment, segment: 1}
+    difficulty: {easy: 2, medium: 2, hard: 1}      # ASSUMPTION: not in the manual workflow
+    rules: [no_course_memory]
+
+  - tag: classroom_b
+    code: CB
+    questions: 5
+    scope: {per: segment, segment: 2}
+    difficulty: {easy: 2, medium: 2, hard: 1}      # ASSUMPTION: not in the manual workflow
+    rules: [no_course_memory]
+
+  - tag: daily_practice
+    code: DP
+    families: 20
+    variants: 3
+    scope: {per: unit}
+    difficulty: {easy: 6, medium: 8, hard: 6}
+    family_reuse: {allowed: false}
+    rules: [no_course_memory]
+
+  - tag: module_quiz
+    code: MQ
+    families: 30
+    variants: 3
+    scope: {per: module}
+    difficulty: {easy: 9, medium: 12, hard: 9}
+    family_reuse: {allowed: false}               # independent families, not Daily Practice reuse
+    rules: [no_course_memory]
+
+# Named rules pools can reference: prompt guidance and/or a built-in validator.
+rules:
+  no_course_memory:
+    description: Test concepts, not what was said or done in a particular class.
+    prompt: >-
+      Do not test anything a student could only answer by remembering a specific
+      classroom activity, demonstration or the exact wording of the material.
+  no_all_none_of_above:
+    description: Forbid "all/none of the above".
+    validator: all_none_of_above
+
+writing_rules:
+  - Exactly 4 options and exactly 1 correct answer.
+  - No ambiguous stems, double negatives or trick wording.
+  - Options are grammatically parallel with the stem.
+  - The correct answer is not noticeably longer or more detailed than the distractors.
+  - Explanations agree with the answer key.
+  - Calculations and code state every assumption they rely on.
+  - No true/false question disguised as an MCQ; no "all/none of the above".
+
+distractor_rules:
+  - Each distractor represents a realistic misconception, not a random wrong answer.
+  - No duplicate or near-duplicate options; no two options with the same answer value.
+  - Every distractor is definitely wrong for the question as asked.
+
+variant_rules:
+  - All versions of a family assess the same learning objective at the same difficulty.
+  - Versions genuinely differ in situation, angle, code, values or reasoning — changing
+    only numbers, names, option order or wording is not enough.
+
+scope_rules:
+  - Only test concepts the source teaches; the keyed answer must be fully supported by it.
+  - No peripheral details, obscure facts, future-module concepts or general knowledge.
+
+# Subject-specific examples injected into prompts/generator.txt. Kept verbatim
+# from the original prompt so the benchmark prompt is unchanged.
+# NOTE: code_example and ordering_rationale_example are ROS 2 (robotics), not IoT —
+# inherited from the original prompt; replace with IoT examples when convenient.
+prompt_examples:
+  difficulty_rubric: |-
+    EASY (Bloom's: Remember/Understand):
+    - Tests recall of facts, definitions, or basic comprehension
+    - Answer is directly stated in the source
+    - Example: "Which protocol is used for short-range wireless communication in IoT devices?"
+
+    MEDIUM (Bloom's: Apply):
+    - Tests application of a concept to a specific scenario
+    - Requires using knowledge, not just recalling it
+    - Example: "A sensor reports temperature every 30 seconds to a cloud server with intermittent connectivity. Which IoT communication pattern is most appropriate?"
+
+    HARD (Bloom's: Analyze):
+    - Tests ability to break down a problem, compare options, or identify causes
+    - Requires reasoning across multiple concepts
+    - Example: "An ESP32-S3 project consumes excessive battery during sleep. Given the configuration below, which factor most likely explains the high current draw?"
+
+    EXPERT (Bloom's: Evaluate/Create):
+    - Tests judgment between trade-offs or synthesis of new approaches
+    - Requires weighing alternatives with no single obvious answer until reasoned through
+    - Example: "When designing a fleet of 10,000 battery-powered sensors reporting daily, which combination of protocol and architecture best balances energy use, latency, and operational cost?"
+  anti_patterns: |-
+    DO NOT generate questions like these:
+
+    BAD: "Which of the following is true about MQTT?"
+    WHY: Generic opener — doesn't tell the learner what cognitive task they're doing.
+
+    BAD: "What is the purpose of the topic field in MQTT?"
+    WHY: "What is" tests definition recall, not understanding. Reframe as a scenario where the topic field matters.
+
+    BAD: "According to the text, what does the author say about MQTT?"
+    WHY: Tests reading, not understanding. Trivia trap.
+
+    BAD: "Which of these is NOT a feature of ESP32-S3?
+       A. Wi-Fi
+       B. Bluetooth
+       C. A built-in coffee machine
+       D. RISC-V cores"
+    WHY: Absurd distractor (C) makes the question trivial.
+
+    BAD: "MQTT is a _____ protocol.
+       A. lightweight publish-subscribe
+       B. heavy point-to-point
+       C. visual rendering
+       D. database query"
+    WHY: Only one option is even in the right category. Distractors aren't plausible.
+
+    BAD: "What is the best protocol for IoT?"
+    WHY: No single correct answer; depends on context not provided.
+
+    BAD (stem inflation): "A software developer is designing a medication dispenser that has a load cell, an RTC, a buzzer, an LED display, a 15-minute compliance window, and an SMS escalation path to caregivers. Which component is an actuator?"
+    WHY: The scenario lists five details; only one matters for the question. Trim to what the question actually needs.
+  code_example: |-
+    Example stem format:
+      "A developer writes the following ROS 2 node:
+      ```python
+      rclpy.init()
+      node = rclpy.create_node('sensor_node')
+      rclpy.spin(node)
+      node.destroy_node()
+      rclpy.shutdown()
+      ```
+      The node starts successfully but the terminal blocks indefinitely after launch.
+      What is the most likely cause?"
+  ordering_rationale_example: '(e.g. "Learners often initialise the subscriber before the publisher is ready")'

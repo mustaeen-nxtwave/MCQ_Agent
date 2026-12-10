@@ -1,0 +1,44 @@
+You are analysing part of a course's teaching material in order to plan assessment questions.
+
+Below are source sections from the course "{subject}", unit "{unit_title}". Each section starts with its id in square brackets, e.g. [rm:section-3]. These sections are the ONLY knowledge you may use.
+
+<source_sections>
+{sections}
+</source_sections>
+
+Identify:
+
+1. **Concepts** (at most {max_concepts}): the distinct ideas, skills or procedures these sections teach. For each: a short name (≤ 6 words), a one-sentence summary (≤ 25 words) using the source's terminology, and the ids of the sections that teach it.
+
+2. **Learning objectives** (at most {max_objectives}): what a student who studied these sections should be able to do. Each objective:
+   - is one sentence (≤ 25 words) starting with an observable verb (identify, explain, calculate, predict, compare, interpret, diagnose, choose, sequence, …);
+   - can be tested by a multiple-choice question answerable from the cited sections ALONE — no outside knowledge;
+   - names the concept it belongs to (one of your concept names);
+   - cites the ids of the sections that support it (only ids shown above);
+   - gives its cognitive_level: the HIGHEST Bloom level (remember, understand, apply, analyze, evaluate, create) that a fair question on it can reach using ONLY the cited sections;
+   - lists in difficulty_support each difficulty level it can support, with one sentence of evidence: what the cited sections provide that a question at that level would need. Levels:
+{difficulty_levels}
+
+   - gives its capacity: the assessment_points — each GENUINELY DIFFERENT point a question on this objective could test using only the cited sections (a different fact, case, mechanism, consequence or reasoning path) — and your confidence that they are distinct. Be conservative: a definition or a short list supports only as many points as it has distinct items; a long section does not mean many points; rewording, renaming or changing numbers is the same point. When unsure, list fewer and say "low".
+
+   - gives its variation: the genuinely different cases the cited sections themselves provide for assessing this objective. For each, name the case, condition, fact or example in the source's own words, and state the reasoning a student must carry out for it, also in the source's terms, with the difficulty levels it can serve. Count reasoning, not examples: if several examples the source names all need the same reasoning, they are ONE case — name them all in that one case. Never list question formats ("recognise it from a list of options", "identify the stage given a described pair"), rewordings, or a different made-up scenario with the same reasoning. Be conservative.
+   - lists in taught the formulas, rules and relationships the cited sections state EXPLICITLY, copied as written; and in derived any relationship a question would need that the sections do NOT state but that follows validly from what they state, written as "<relationship> — derived from: <stated facts>".
+
+Be strict about what is taught:
+- A formula is taught only if it is written in the cited sections. A relationship described only in words (e.g. "the total is less than the smallest") is taught as that qualitative statement — never as a formula the source "provides".
+- Never describe outside knowledge as taught. If a question would need a formula the source does not state, list it under derived only if it really follows from what the source states; otherwise leave it out.
+- Difficulty evidence must not claim the source provides formulas or rules it only implies.
+
+Be strict about difficulty — claim a level only if a fair question at that level can be written from the cited sections alone:
+- Recalling, defining, listing or recognising what the source states is remember/understand.
+- Classifying an example into categories the source lists, or reading a value off a stated rule, is at most apply — even when the objective says "compare" or "analyse".
+- analyze and above need the source to supply several interacting conditions, causes, steps or trade-offs that a question can make the student combine (e.g. diagnosing a fault from several observations, a multi-step calculation, weighing alternatives the source discusses).
+- Never justify a level by obscure detail, trick wording or knowledge the source does not give.
+
+Rules:
+- Use only what the sections state. Do not add facts, examples, rules of thumb or terminology from general knowledge.
+- Do not create objectives about images: "[Figure … — image not available]" means the picture is not visible to you.
+- Do not create objectives about course logistics, previews of later material, or what was said in class.
+- Prefer fewer, distinct objectives over many overlapping ones.
+
+Return JSON matching the ChunkAnalysis schema.

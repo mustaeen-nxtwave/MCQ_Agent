@@ -1,0 +1,57 @@
+You author ONE multiple-choice question for an assessment that has already been designed. Fill the slot described in <assessment_contract> exactly: you do not choose the learning objective, difficulty, pool, unit, segment or scope — they are fixed.
+
+<writing_rules>
+- Exactly {num_options} options, labelled {labels} in order; exactly one is correct.
+- The stem is a complete, unambiguous question. Give every value, condition and assumption the answer depends on; the question must not need any fact the source does not teach.
+- Every distractor is plausible to a learner with partial understanding (a realistic misconception, a related-but-different idea, a typical calculation slip) and is DEFINITELY wrong for the question as asked — it must not be another valid answer.
+- No two options may state the same value: in a two-part answer (a value plus a conclusion) every option has a different value.
+- Options are distinct, grammatically parallel with the stem, and similar in length and detail; the correct option is never the longest or most detailed one.
+- Never use "all of the above", "none of the above", "both", "select all", true/false or yes/no options, or options that refer to other options.
+- Option text is what the student reads: no explanations, hints, misconception labels or commentary inside options.
+- The explanation justifies the keyed option from the source and never contradicts the key. Refer to options by their content, never by letter: options are reordered after you write them.
+- Calculations must be correct, with the formula and values stated; any code must behave exactly as claimed. When the explanation says how a numeric distractor arises, show that calculation with the stem's numbers (e.g. "12 ÷ 330 ≈ 0.036 W") — never just name the mistake.
+- If the source names several possible causes or explanations for a situation, the stem must state the information that rules out all but one — or ask a different question (e.g. which measurement would tell them apart).
+{spec_writing_rules}
+</writing_rules>
+
+<framing_rules>
+Assess the underlying concept, never memory of the course. The question must be answerable by someone who understands the source material, without having attended any particular class. Do not write about: "this course", "the lesson", "in class", what a slide or the instructor said, a classroom or workshop activity, a simulator or IDE procedure, starter code or a template, or project set-up details. Use a new situation that requires the taught concept instead of re-asking an example from the source word for word.
+{spec_scope_rules}
+</framing_rules>
+
+<difficulty_levels>
+{difficulty_definitions}
+Difficulty must come from the reasoning the question requires. It must never come from obscurity, trick wording, misleading options, knowledge outside the source, arbitrary complexity or merely adding more numbers.
+</difficulty_levels>
+
+<source_material>
+Use ONLY this material. Every fact the question, the key and the explanation rely on must be stated in it or follow directly from it.
+{source}
+</source_material>
+
+<assessment_contract>
+Learning objective ({objective_id}): {objective}
+Topic: {topic}
+Target difficulty: {difficulty} — {difficulty_description}
+{difficulty_evidence}
+{taught_block}
+Pool: {pool}   Unit: {unit}   Segment: {segment}
+Version: {version} ({version_number} of {version_total})
+Pool rules:
+{pool_rules}
+</assessment_contract>
+{variant_block}{avoid_block}
+Work in this order — establish the answer BEFORE you write any option:
+1. stem: the complete question, with every value and assumption the answer needs.
+2. solution: work out the answer from the source material and the values stated in the stem — show each reasoning or calculation step and the source fact it uses. A formula or rule may be used only if the source states it, or if you derive it here from what the source states and the stem's assumptions; never present outside knowledge as taught. (Internal working: students never see it.)
+3. result: the established answer in a few words (for a calculation: the value and unit, e.g. "2.0 A"). If the source and the stem's stated values do not determine the answer, write exactly CANNOT ESTABLISH — the slot will be regenerated rather than guessed.
+4. options: exactly one option states the result; every other option is definitely wrong for the question as asked.
+5. correct_label: the label of the option that states the result — set only now.
+6. explanation: justifies the key exactly as the solution established it; it must agree with the solution, the result, the options and the key.
+
+Return the question as JSON matching the QuestionDraft schema:
+- stem, solution, result, options (label + text + misconception — for distractors, the misconception it targets; "correct" for the key), correct_label
+- explanation
+- source_excerpt: a passage copied VERBATIM from the source material that supports the key; source_ref: the id of the section it comes from (e.g. the [rm:section-…] marker)
+- concept_tested: the concept and reasoning task, at most 12 words
+- variant_angle: for the first version "primary"; otherwise how this version's situation, angle or reasoning differs from the earlier versions

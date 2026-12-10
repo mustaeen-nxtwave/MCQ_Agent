@@ -1,0 +1,24 @@
+Two multiple-choice questions from the same assessment are shown below. Decide whether they assess the SAME NARROW ASSESSMENT POINT.
+
+They assess the same point (duplicates) when a student who has answered one could answer the other from memory of the first, without new reasoning:
+- the same specific fact, definition, rule, relationship or procedure step is asked about in essentially the same way;
+- the same scenario template with only the numbers, names, units or wording changed;
+- the same calculation with the same unknown, worked the same way.
+
+They do NOT assess the same point — even with the same learning objective or topic — when they test different specific points of it, or apply the same rule to a situation that needs genuinely different reasoning. For example:
+- the effect of changing one quantity vs the effect of changing a different quantity;
+- identifying one category or property vs identifying a different one;
+- a forward calculation vs working backwards to a different unknown;
+- recalling a rule vs diagnosing a situation with it.
+
+Sharing a learning objective, a topic or a formula is NOT enough to be a duplicate.
+
+<question_a>
+{a}
+</question_a>
+
+<question_b>
+{b}
+</question_b>
+
+Return JSON matching the AssessmentPointVerdict schema.
